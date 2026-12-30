@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  Cómo es una empresa 4.0 en logística
+description: "Qué es una empresa 4.0 en logística, con casos reales de uso de robótica y blockchain como los de Amazon y Carrefour."
 
 categories: marketing tecnologia emprendimiento
 image: empresa40.jpg

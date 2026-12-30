@@ -1,17 +1,5 @@
 <!-- JAVASCRIPT -->
 <script>
-// Auto-detectar idioma del navegador
-(function() {
-  var savedLang = localStorage.getItem('preferred_lang');
-  if (savedLang === 'en') return;
-  var lang = navigator.language || navigator.userLanguage;
-  if (lang && lang.toLowerCase().startsWith('en') && !sessionStorage.getItem('lang_redirect')) {
-    localStorage.setItem('preferred_lang', 'en');
-    sessionStorage.setItem('lang_redirect', '1');
-    window.location.href = '/en/';
-  }
-})();
-
 // Reveal on scroll
 const reveals = document.querySelectorAll('.reveal');
 const io = new IntersectionObserver((entries) => {
@@ -23,6 +11,22 @@ const io = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.1 });
 reveals.forEach(el => io.observe(el));
+
+// Entrada escalonada de las cards (proyectos y logros)
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const showCards = (cards) => cards.forEach((card, i) => {
+    card.style.setProperty('--card-delay', (i * 0.12).toFixed(2) + 's');
+    card.classList.add('is-in');
+  });
+  const cardIo = new IntersectionObserver((entries) => {
+    const visible = entries.filter(entry => entry.isIntersecting).map(entry => entry.target);
+    visible.forEach(el => cardIo.unobserve(el));
+    // En los sliders se observa la pista y entran todas sus cards; en el portafolio, cada card
+    showCards(visible.flatMap(el => el.matches('.project') ? [el] : [...el.querySelectorAll('.testimonials__card')]));
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.project, .testimonials__card').forEach(card => card.classList.add('card-enter'));
+  document.querySelectorAll('.project, .testimonials__track').forEach(el => cardIo.observe(el));
+}
 
 // Mobile menu
 const burger = document.querySelector('.nav__burger');
@@ -116,63 +120,54 @@ if (backToTop) {
   backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
-// Cursor custom
-const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-const cursorDot = document.querySelector('.cursor-dot');
-const cursorRing = document.querySelector('.cursor-ring');
+// Estrellas fugaces: salen al azar mientras el cursor está en la sección de contacto
+const contactSection = document.getElementById('contacto');
+const starLayer = contactSection && contactSection.querySelector('.ae-stars');
+if (starLayer && !reducedMotion) {
+  const between = (min, max) => min + Math.random() * (max - min);
+  let meteorTimer = null;
 
-if (hasFinePointer && cursorDot && cursorRing) {
-  let mouseX = window.innerWidth / 2;
-  let mouseY = window.innerHeight / 2;
-  let ringX = mouseX, ringY = mouseY;
-  let firstMove = true;
-
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    cursorDot.style.transform = 'translate3d(' + mouseX + 'px, ' + mouseY + 'px, 0) translate(-50%, -50%)';
-    if (firstMove) {
-      cursorDot.classList.add('is-active');
-      cursorRing.classList.add('is-active');
-      firstMove = false;
+  const launchMeteor = () => {
+    // Solo a los lados del formulario (640px) y en la parte de la sección que se ve en pantalla
+    const box = starLayer.getBoundingClientRect();
+    const side = (box.width - 640) / 2;
+    if (!document.hidden && side > 100) {
+      const top = Math.max(0, -box.top);
+      const bottom = Math.min(box.height, window.innerHeight - box.top);
+      const toLeft = Math.random() < 0.5;
+      const tail = between(80, 160);
+      const slope = between(25, 60);
+      const x = (toLeft ? between(0.55, 1) : between(0, 0.45)) * side + (Math.random() < 0.5 ? 0 : box.width - side);
+      const meteor = document.createElement('span');
+      meteor.className = 'ae-meteor';
+      meteor.style.left = (x - tail / 2).toFixed(0) + 'px';
+      meteor.style.top = between(top, top + (bottom - top) * 0.65).toFixed(0) + 'px';
+      meteor.style.setProperty('--angle', (toLeft ? 180 - slope : slope).toFixed(0) + 'deg');
+      meteor.style.setProperty('--trip', between(220, 420).toFixed(0) + 'px');
+      meteor.style.setProperty('--tail', tail.toFixed(0) + 'px');
+      meteor.style.setProperty('--time', between(0.8, 1.5).toFixed(2) + 's');
+      meteor.addEventListener('animationend', () => meteor.remove());
+      starLayer.appendChild(meteor);
     }
-  }, { passive: true });
+    meteorTimer = setTimeout(launchMeteor, between(500, 2400));
+  };
 
-  function animateRing() {
-    ringX += (mouseX - ringX) * 0.18;
-    ringY += (mouseY - ringY) * 0.18;
-    cursorRing.style.transform = 'translate3d(' + ringX.toFixed(2) + 'px, ' + ringY.toFixed(2) + 'px, 0) translate(-50%, -50%)';
-    requestAnimationFrame(animateRing);
-  }
-  animateRing();
-
-  const hoverSelector = 'a, button, [role="button"], .tag, .project, input[type="submit"], select, label';
-  document.querySelectorAll(hoverSelector).forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursorRing.classList.add('is-hovering');
-      cursorDot.classList.add('is-hovering');
-    });
-    el.addEventListener('mouseleave', () => {
-      cursorRing.classList.remove('is-hovering');
-      cursorDot.classList.remove('is-hovering');
-    });
+  contactSection.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'touch' || meteorTimer) return;
+    meteorTimer = setTimeout(launchMeteor, between(100, 500));
   });
-
-  document.addEventListener('mousedown', () => cursorRing.classList.add('is-clicking'), { passive: true });
-  document.addEventListener('mouseup', () => cursorRing.classList.remove('is-clicking'), { passive: true });
-  document.addEventListener('mouseleave', () => {
-    cursorDot.classList.remove('is-active');
-    cursorRing.classList.remove('is-active');
-  });
-  document.addEventListener('mouseenter', () => {
-    cursorDot.classList.add('is-active');
-    cursorRing.classList.add('is-active');
+  contactSection.addEventListener('pointerleave', () => {
+    clearTimeout(meteorTimer);
+    meteorTimer = null;
   });
 }
 
 // Form submit
 const form = document.getElementById('contact-form');
 const successBox = document.getElementById('form-success');
+const formText = document.documentElement.lang.startsWith('en')
+  ? { sending: 'Sending', error: 'Something went wrong. Please email me directly.', offline: 'Your message could not be sent. Please email me at the address below.' }
+  : { sending: 'Enviando', error: 'Hubo un error. Escríbeme directo al correo.', offline: 'No pude enviar el mensaje. Escríbeme directo al correo de abajo.' };
 if (form) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -180,7 +175,7 @@ if (form) {
     const submitBtn = form.querySelector('.form__submit');
     const originalText = submitBtn.innerHTML;
     submitBtn.disabled = true;
-    submitBtn.innerHTML = 'Enviando<span class="font-script italic text-lg ml-1">☾</span>';
+    submitBtn.innerHTML = formText.sending + '<span class="ae-btn__arrow">☾</span>';
 
     try {
       const response = await fetch(form.action, {
@@ -194,12 +189,12 @@ if (form) {
         successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else {
         const result = await response.json();
-        alert(result.errors ? result.errors.map(err => err.message).join(', ') : 'Hubo un error. Escríbeme directo al correo.');
+        alert(result.errors ? result.errors.map(err => err.message).join(', ') : formText.error);
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
       }
     } catch (err) {
-      alert('No pude enviar el mensaje. Escríbeme directo al correo de abajo.');
+      alert(formText.offline);
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalText;
     }

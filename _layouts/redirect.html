@@ -1,0 +1,14 @@
+---
+layout: null
+---
+{%- assign destino = page.redirect_url | absolute_url -%}
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Amandx Escalona</title>
+<link rel="canonical" href="{{ destino }}" />
+<meta http-equiv="refresh" content="0; url={{ site.baseurl | default: '' }}{{ page.redirect_url }}" />
+</head>
+<body><p><a href="{{ site.baseurl | default: '' }}{{ page.redirect_url }}">Ir al portafolio de Amandx Escalona</a></p></body>
+</html>

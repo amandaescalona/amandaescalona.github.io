@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  “El Chicle” es sentenciado
+description: "José Enrique Abuín Gey, “El Chicle”, fue sentenciado a prisión permanente revisable por el asesinato de Diana Quer. Los hechos probados."
 
 categories: noticia
 image: el-chicle.jpg

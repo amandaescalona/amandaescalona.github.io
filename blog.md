@@ -4,5 +4,7 @@
 
 layout: blog
 title: Blog
+seo_title: "Blog de Amandx Escalona, copywriter"
+description: "Artículos de Amandx Escalona sobre marketing, emprendimiento, educación, salud y actualidad."
 permalink: /blog
 ---

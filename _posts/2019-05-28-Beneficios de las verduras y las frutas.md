@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Beneficios de las verduras y las frutas"
+description: "Qué beneficios aporta incorporar verduras y frutas a la dieta diaria como parte de una alimentación balanceada."
   
 categories: salud
 image: beneficios-verduras.jpg

@@ -1,10 +1,11 @@
 ---
 layout: post
-title:  Estado de la legalización en el mundo y en USA
+title:  Beneficios del cannabis en el cabello y la piel
+description: "Qué beneficios se atribuyen al cannabis y al CBD en el cuidado del cabello y de la piel."
 
 categories: salud
 image: cannabis.jpg
-alt: Estado de la legalización en el mundo y en USA
+alt: Beneficios del cannabis en el cabello y la piel
 ---
 
 El uso del cannabis se va diversificando cada vez más, antes la gente lo fumaba o lo comía en tortas y galletas. Sin embargo hoy en día existen una gran cantidad de productos con cannabis en sus ingredientes. Medicamentos, ropa, cosméticos, productos de limpieza personal, entre otros. Y todo esto sirve para demostrar los beneficios que ofrece esta planta.

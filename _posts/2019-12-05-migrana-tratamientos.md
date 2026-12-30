@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  La migraña y su tratamiento
+description: "En qué se diferencia una migraña de un dolor de cabeza común, cuáles son sus causas y cómo se trata."
 
 categories: salud
 image: migrana.jpg

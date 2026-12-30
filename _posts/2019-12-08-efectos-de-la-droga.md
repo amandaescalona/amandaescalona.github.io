@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  Efectos de la droga
+description: "Qué efectos tienen distintas drogas, como el cannabis y el LSD, sobre el cuerpo, el cerebro y la salud mental."
 
 categories: salud
 image: efecto-droga.jpg

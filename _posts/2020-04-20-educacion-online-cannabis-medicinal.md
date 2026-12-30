@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  La educación online y el cannabis medicinal 
+description: "Cómo la educación online abrió la puerta a cursos, talleres y diplomados sobre cannabis medicinal."
 
 categories: salud
 image: educacion-online-cannabis.jpg

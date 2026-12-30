@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  Cómo hacer un Keyword Research
+description: "Qué es un keyword research, qué tipos de palabras clave existen y qué herramientas usar para armar la lista de tu sitio web."
 
 categories: emprendimiento marketing
 image: keyword-research.jpg
