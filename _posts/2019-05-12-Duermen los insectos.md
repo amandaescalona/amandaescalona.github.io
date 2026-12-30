@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "¿Duermen los insectos?"
+description: "¿Los insectos duermen? Qué se sabe sobre el sueño de abejas, avispas y moscas de la fruta, y por qué las mariposas descansan de otra manera."
   
 categories: curiosidades
 image: insectos.jpg

@@ -18,10 +18,9 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Amanda Escalona | Escritora
+title: Amandx Escalona
 email: amandaescalona30@gmail.com
-description:  >- # this means to ignore newlines until "baseurl:"
-  🦉🤓Nerd freelancer: Redactora de contenido, copy writer, community manager, escritora por las noches 🦇 y lectora ávida ⚡. ¡Lista para generar contenido persuasivo que aumente tus ventas!🖤
+description: "Copywriter & Content Strategist venezolana basada en Colombia. SEO, email marketing y landing pages en español e inglés para LATAM y EE.UU."
 
 bio:  "¿Ratón de biblioteca? Es posible, tanto así que he vivido gran parte de mi vida con un libro debajo del brazo. Entonces quise hacer de la literatura mi vida y estudié letras en la Universidad Católica Andrés Bello. Luego de eso me encontré, de un golpe inesperado, con el marketing, entonces uní mi amor por escribir, con el amor por la tecnología y la comunicación, y me convertí en mi yo de ahora: Redactora de contenido, community manager, escritora por las noches y lectora ávida.
 He escrito de todo un poco, desde
@@ -35,9 +34,12 @@ baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://amandaescalona.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 
 #social 
-lang: es_ES
+lang: es
+
+# Contenedor de Google Tag Manager (GA4 se configura dentro de él)
+gtm_id: GTM-N5K4NWBW
 social:
-  name: Amanda Escalona
+  name: Amandx Escalona
   links:
     - instagram: https://www.instagram.com/nadhiadarkworld/
     - linkedin: https://www.linkedin.com/mwlite/in/amanda-escalona-370a29145
@@ -55,6 +57,11 @@ defaults:
       path: "assets/images"
     values:
       image: true
+  # Las maquetas son copias de la portada: fuera del sitemap
+  - scope:
+      path: "assets/mockup"
+    values:
+      sitemap: false
 # Build settings
 
 permalink: pretty

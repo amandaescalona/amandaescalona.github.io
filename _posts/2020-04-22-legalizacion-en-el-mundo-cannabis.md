@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  Estado de la legalización en el mundo y en USA
+description: "Panorama, a abril de 2020, de la legalización del cannabis en distintos países y en los estados de Estados Unidos."
 
 categories: salud
 image: legalizacion-mundial-cannabis.jpg

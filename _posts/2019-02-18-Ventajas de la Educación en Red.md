@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  "Ventajas de la Educación en Red"
+description: "Siete ventajas de estudiar en línea: aprendizaje centrado en el estudiante, igualdad de oportunidades, comunidades y manejo del tiempo."
  
 categories: educacion tecnologia
 image: educacion-red.jpg

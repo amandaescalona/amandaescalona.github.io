@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  El estrés de la pandemia
+description: "Cómo la cuarentena y el distanciamiento social afectaron el estrés de las personas, y qué papel se atribuye al CBD."
 
 categories: salud
 image: estres-pandemia.jpg

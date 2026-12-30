@@ -1,0 +1,141 @@
+<!-- Titular de estrellas: el polvo de estrellas escribe el titular del hero al cargar. Sin JS o con movimiento reducido, el titular entra como siempre -->
+<script>
+(() => {
+  const title = document.querySelector('.hero__title');
+  if (!title || !window.requestAnimationFrame || !title.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const MIST = '230,252,250', MOON = '242,235,211', TEAL = '90,163,166';
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const ease = t => t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  const startWidth = innerWidth;
+  let done = false;
+
+  title.classList.remove('rise', 'rise-2');
+  title.classList.add('is-forming');
+
+  // Muestra el titular real y retira el lienzo; se llama al terminar, al hacer scroll o si algo falla
+  function finish(fade) {
+    if (done) return;
+    done = true;
+    title.classList.remove('is-forming');
+    title.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fade });
+    canvas.animate([{ opacity: 1 }, { opacity: 0 }], { duration: fade, fill: 'forwards' });
+    setTimeout(() => canvas.remove(), fade);
+    removeEventListener('scroll', skip);
+    removeEventListener('resize', onResize);
+  }
+  const skip = () => { if (scrollY > 40) finish(300); };
+  const onResize = () => { if (innerWidth !== startWidth) finish(300); };
+
+  // Dibuja el titular fuera de pantalla, letra por letra, y toma puntos de su forma
+  function letterPoints(W, H) {
+    const off = document.createElement('canvas');
+    off.width = W; off.height = H;
+    const c = off.getContext('2d', { willReadFrequently: true });
+    const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const style = getComputedStyle(node.parentElement);
+      c.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      c.fillStyle = node.parentElement.tagName === 'EM' ? '#0f0' : '#f00';
+      const ascent = c.measureText('M').fontBoundingBoxAscent;
+      for (let i = 0; i < node.data.length; i++) {
+        if (!node.data[i].trim()) continue;
+        range.setStart(node, i);
+        range.setEnd(node, i + 1);
+        const r = range.getBoundingClientRect();
+        c.fillText(node.data[i], r.left, r.top + ascent);
+      }
+    }
+    const px = c.getImageData(0, 0, W, H).data;
+    const points = [];
+    for (let y = 0; y < H; y += 2) {
+      for (let x = 0; x < W; x += 2) {
+        const i = (y * W + x) * 4;
+        if (px[i + 3] > 120) points.push({ x, y, em: px[i + 1] > px[i] });
+      }
+    }
+    for (let i = points.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [points[i], points[j]] = [points[j], points[i]];
+    }
+    return points.slice(0, W < 700 ? 1500 : 4200);
+  }
+
+  function play() {
+    if (done) return;
+    if (scrollY > 40) return finish(300);
+    const W = document.documentElement.clientWidth, H = innerHeight;
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = W * scale; canvas.height = H * scale;
+    canvas.className = 'ae-stardust';
+    canvas.setAttribute('aria-hidden', 'true');
+    ctx.scale(scale, scale);
+    title.parentElement.appendChild(canvas);
+
+    const box = title.getBoundingClientRect();
+    const moon = document.querySelector('.orbit');
+    const dust = letterPoints(W, H).map(p => ({
+      ...p, sx: rnd(0, W), sy: rnd(0, H), r: rnd(0.5, W < 700 ? 1 : 1.35),
+      color: p.em ? TEAL : Math.random() < 0.12 ? MOON : MIST,
+      delay: 0.2 + clamp((p.x - box.left) / box.width) * 0.75 + rnd(0, 0.35),
+      bend: rnd(-90, 90), dim: rnd(0.25, 0.9)
+    }));
+    if (!dust.length) return finish(300);
+
+    const t0 = performance.now();
+    const tick = now => {
+      if (!canvas.isConnected) return;
+      const t = (now - t0) / 1000;
+      ctx.clearRect(0, 0, W, H);
+      ctx.save();
+      if (moon) { // nada se dibuja sobre la luna
+        const m = moon.getBoundingClientRect(), hole = new Path2D();
+        hole.rect(0, 0, W, H);
+        hole.arc(m.left + m.width / 2, m.top + m.height / 2, m.width / 2 + 14, 0, Math.PI * 2);
+        ctx.clip(hole, 'evenodd');
+      }
+      for (const p of dust) {
+        const k = ease(clamp((t - p.delay) / 1.15));
+        const bend = Math.sin(k * Math.PI) * p.bend;
+        const x = p.sx + (p.x - p.sx) * k + bend * 0.6;
+        const y = p.sy + (p.y - p.sy) * k - bend * 0.4;
+        ctx.fillStyle = `rgba(${p.color},${clamp(t / 0.35) * (p.dim + (1 - p.dim) * k)})`;
+        ctx.fillRect(x - p.r, y - p.r, p.r * 2, p.r * 2);
+      }
+      ctx.restore();
+      if (t > 2) finish(800);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // Espera las fuentes y a que el titular deje de moverse (Tailwind aplica sus clases al cargar)
+  function whenStill(run) {
+    const limit = performance.now() + 1500;
+    let last = '', same = 0;
+    const check = () => {
+      const r = title.getBoundingClientRect(), now = [r.left, r.top, r.width, r.height].join();
+      same = now === last ? same + 1 : 0;
+      last = now;
+      if (same >= 5 || performance.now() > limit) run(); else requestAnimationFrame(check);
+    };
+    check();
+  }
+  const guard = fn => { try { fn(); } catch (e) { finish(300); } };
+  addEventListener('scroll', skip, { passive: true });
+  addEventListener('resize', onResize);
+  document.addEventListener('DOMContentLoaded', () => {
+    const style = getComputedStyle(title), em = title.querySelector('em');
+    const fonts = [`${style.fontSize} ${style.fontFamily}`];
+    if (em) fonts.push(`italic ${style.fontSize} ${getComputedStyle(em).fontFamily}`);
+    const loaded = Promise.all(fonts.map(f => document.fonts.load(f))).catch(() => {});
+    Promise.race([loaded, new Promise(r => setTimeout(r, 1500))]).then(() => guard(() => whenStill(() => guard(play))));
+  });
+  setTimeout(() => finish(300), 7000); // por si la página carga en segundo plano o algo se atasca
+})();
+</script>

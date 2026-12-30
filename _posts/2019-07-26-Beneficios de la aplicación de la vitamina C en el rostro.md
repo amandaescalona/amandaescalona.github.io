@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  Beneficios de la aplicación de la vitamina C en el rostro
+description: "Beneficios de aplicar vitamina C en el rostro: antioxidantes, luminosidad, control de la inflamación y colágeno."
 
 categories: salud
 image: vitamina-c-2.jpg

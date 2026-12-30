@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  Consejos para convertirte en un emprendedor
+description: "Qué significa emprender y qué consejos ayudan a lograrlo: seguir aprendiendo, organizar la rutina, liderar un equipo y ser constante."
 
 categories: emprendimiento
 image: emprendimiento.jpg

@@ -1,17 +1,39 @@
-<!DOCTYPE html>
+---
+layout: null
+---
+<!doctype html>
 <html lang="es">
+<head>
 {% include head.html %}
+<link rel="stylesheet" href="{{ site.baseurl | default: '' }}/assets/css/blog.css">
+</head>
 
-<body>
+<body class="ae">
+{% include gtm-body.html %}
+{% include blog-nav.html %}
 
-    {% include nav.html %}
+<main class="ae-wrap blog">
+  <h1 class="ae-head__title">Blog</h1>
+  <p class="ae-body blog__intro">Artículos de Amandx Escalona.</p>
 
-    {% include blog-header.html %}
+  <ul class="blog__list">
+    {% for post in site.posts %}
+    <li>
+      <article class="blog__item">
+        <a class="blog__thumb" href="{{ site.baseurl | default: '' }}{{ post.url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ site.baseurl | default: '' }}/assets/images/posts/{{ post.image }}" alt="" loading="lazy">
+        </a>
+        <div>
+          <time class="ae-label" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d/%m/%Y' }}</time>
+          <h2><a href="{{ site.baseurl | default: '' }}{{ post.url }}">{{ post.title }}</a></h2>
+          <p class="ae-body">{{ post.description }}</p>
+        </div>
+      </article>
+    </li>
+    {% endfor %}
+  </ul>
+</main>
 
-    {% include blog-body.html %}
-
-    {% include footer.html %}
-
+{% include blog-foot.html %}
 </body>
-
 </html>

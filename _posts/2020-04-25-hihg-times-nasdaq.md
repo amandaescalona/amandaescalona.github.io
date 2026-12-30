@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  High Times y la NASDAQ
+description: "Cómo llegó el cannabis a la Bolsa de Valores y qué pasó con la oferta de acciones de la revista High Times."
 
 categories: noticia
 image: high-times-nasdaq.jpg
